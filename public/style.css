@@ -249,3 +249,22 @@ main { flex: 1; padding: 32px 20px 48px; }
   .nav { display: none; }
   .header-inner { justify-content: space-between; }
 }
+
+[hidden] { display: none !important; }
+
+.login-form { 
+	display: flex; 
+	flex-direction: column; 
+	gap: 12px; 
+	max-width: 320px; 
+}
+.login-form input { 
+	padding: 8px; 
+}
+.error { 
+	color: #c0392b; 
+}
+.user { 
+	margin-left: auto; 
+	margin-right: 12px;
+}
