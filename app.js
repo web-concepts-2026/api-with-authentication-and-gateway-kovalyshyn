@@ -44,8 +44,8 @@ export function buildApp(config) {
 		req.user = result.payload;
 	});
 
-	app.get("/api/items", async (req, reply) => {
-		const url = new URL(`${config.externalApiUrl}/items`);
+	app.get("/api/products", async (req, reply) => {
+		const url = new URL(`${config.externalApiUrl}/api/products`);
 		for (const key of ["page", "limit", "search"]) {
 			if (req.query[key] !== undefined) {
 				url.searchParams.set(key, req.query[key]);

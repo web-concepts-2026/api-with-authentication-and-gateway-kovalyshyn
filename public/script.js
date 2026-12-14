@@ -26,7 +26,7 @@ function decodePayload(token) {
 	try {
 		const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
 		const bytes = Uint8Array.from(atob(part), (c) => c.charCodeAt(0));
-		return JSON.parse(new TextDecorder().decode(bytes));
+		return JSON.parse(new TextDecoder().decode(bytes));
 	}
 	catch {
 		return null;
@@ -221,14 +221,12 @@ nextButton.addEventListener("click", () => {
   }
 })
 
-fetchProducts(currentPage);
-
 loginForm.addEventListener("submit", async (e) => {
 	e.preventDefault();
 	loginError.hidden = true;
 
 	try {
-		const reponse = await fetch("/auth", {
+		const response = await fetch("/auth", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
